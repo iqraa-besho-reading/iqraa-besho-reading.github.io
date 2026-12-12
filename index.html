@@ -845,6 +845,7 @@ function vSubjUnits(){
   u.ls.forEach((l,i)=>{const r=SUBJ0()[l.id],p=r?Math.round(100*r.best/r.n):0;
    h+=`<div class="lv" onclick="openLes('${l.id}')"><div class="n">${i+1}</div><div class="t"><b>${l.t}</b><small>${l.sub}</small>${r?`<div class="bar" style="margin-top:6px"><i style="width:${p}%"></i></div>`:""}</div><div style="font-size:13px;color:var(--mut)">${r?p+"٪":"جديد"}</div></div>`});
   h+=`</div>`});
+ h+=`<div class="card"><h2>🎮 ألعاب ${s.n}</h2><p class="hint" style="text-align:right;margin-bottom:8px">ألعاب على كل كلمات المادة</p><div class="row"><button class="btn sec" onclick="sgStart('${s.id}','listen')">🔊 اسمع واختار</button><button class="btn sec" onclick="sgStart('${s.id}','match')">🔗 طابق المعنى</button></div></div>`;
  h+=`<div class="card"><h2>🎯 امتحان شامل</h2><p class="hint" style="text-align:right">أسئلة من كل دروس ${s.n} مخلوطة مع بعض.</p><button class="btn" onclick="startExam('${s.id}')">ابدأ الامتحان الشامل</button></div>`;
  $("#app").innerHTML=h}
 function sFindLes(id){for(const s of SUBJ){const l=sLessons(s).find(x=>x.id==id);if(l)return {s,l}}return null}
@@ -857,6 +858,7 @@ function vLesson(){
  ${l.x.map((t,i)=>`<div class="lv" style="align-items:flex-start" onclick="say(l.x[${i}])"><div class="n" style="background:#e2f1ef;color:var(--g);font-size:16px">${i+1}</div><div class="t" style="font-size:18px;line-height:1.9">${esc(t)}</div><div style="font-size:22px">🔊</div></div>`).join("")}</div>
  <div class="card"><h2>🔑 أهم الكلمات</h2><p class="hint" style="text-align:right">اضغط على الكلمة تسمعها.</p>
  ${l.w.map((w,i)=>`<div class="lv" onclick="say(l.w[${i}][0])"><div class="t"><b style="font-size:19px">${esc(w[0])}</b><small style="font-size:15px;line-height:1.8">${esc(w[1])}</small></div><div style="font-size:20px">🔊</div></div>`).join("")}</div>
+ <div class="card"><h2>🎮 ألعاب الدرس</h2><p class="hint" style="text-align:right;margin-bottom:8px">العب بالكلمات اللي في الدرس ده</p><button class="btn sec" onclick="sgMenu('${l.id}')">🎮 العب بالدرس ده</button></div>
  <div class="card"><button class="btn" onclick="startLesQuiz('${l.id}')">▶ ابدأ الأسئلة (${l.q.length} سؤال)</button>${r?`<p class="hint" style="margin-top:8px">أحسن نتيجة: ${r.best} من ${r.n}</p>`:""}</div>`}
 function startLesQuiz(id){const f=sFindLes(id);const l=f.l;curSub=f.s;
  SQ={q:shuffle(l.q.map((q,i)=>Object.assign({},q,{li:id}))),i:0,ok:0,t:l.t,lid:id,sub:curSub.n,mode:"lesson"};view="squiz";render()}
@@ -905,6 +907,108 @@ function subjHomeCard(){
  return `<div class="card"><h2>📚 مواد المدرسة</h2><p class="hint" style="text-align:right">علوم ودراسات اجتماعية - الصف السادس</p>`+
  SUBJ.map(s=>{const ls=sLessons(s),done=ls.filter(l=>{const r=SUBJ0()[l.id];return r&&r.best>=Math.ceil(r.n*.6)}).length;
   return `<div class="lv" onclick="openSubj('${s.id}')"><div class="n" style="background:none;font-size:26px">${s.ic}</div><div class="t"><b>${s.n}</b><small>${done} من ${ls.length} درس خلصتهم</small></div><div style="font-size:13px;color:var(--mut)">${Math.round(100*done/ls.length)}٪</div></div>`}).join("")+`</div>`}
+
+/* ============ SUBJECT GAMES (ألعاب على دروس المواد) ============ */
+let SG=null;
+function sgPool(target){
+ if(sGet(target)){const s=sGet(target);return {sub:s,lid:null,les:sLessons(s)}}
+ const f=sFindLes(target);return f?{sub:f.s,lid:target,les:[f.l]}:null}
+function sgWords(target){const p=sgPool(target);if(!p)return [];const out=[];
+ p.les.forEach(l=>(l.w||[]).forEach(w=>{if(!out.some(x=>x[0]==w[0]))out.push(w)}));return out}
+function sgTop(t){return `<div class="top"><button class="x" onclick="sgQuit()">✕</button><b style="flex:1;font-size:18px">${t}</b><span id="gsc">⭐ ${SG.sc}</span></div>`}
+function sgSetSc(d){SG.sc=Math.max(0,SG.sc+d);const e=$("#gsc");if(e)e.textContent="⭐ "+SG.sc}
+function sgQuit(){const g=SG;if(!g)return;clearTimeout(g.to);SG=null;g.lid?openLes(g.lid):go("subj")}
+function sgFinish(){const g=SG;if(!g)return;clearTimeout(g.to);SG=null;addPts(g.sc);const nb=best(g.n,g.sc);
+ const back=g.lid?`openLes('${g.lid}')`:`go('subj')`;
+ const m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div style="text-align:center"><div class="praise">${nb?"رقم قياسي! 🏆":PRAISE[Math.random()*5|0]}</div><h2>جبت ${g.sc} نقطة</h2><p class="hint">+${g.sc} ⭐</p><button class="btn" onclick="this.closest('.modal').remove();sgStart('${g.target}','${g.kind}')">العب تاني</button><button class="btn sec" style="margin-top:8px" onclick="this.closest('.modal').remove();${back}">رجوع</button></div>`;
+ document.body.appendChild(m);$("#nav").style.display="none"}
+function sgMenu(lid){const f=sFindLes(lid);if(!f)return;curSub=f.s;curLes=f.l;
+ $("#app").innerHTML=`<div class="top"><button class="x" onclick="openLes('${lid}')">✕</button><b style="flex:1;font-size:18px">🎮 ألعاب الدرس</b></div>
+ <div class="card"><h2>${esc(f.l.t)}</h2><p class="hint" style="text-align:right;margin-bottom:10px">اختار لعبة</p>
+ <div class="lv" onclick="sgStart('${lid}','listen')"><div class="n" style="background:none;font-size:28px">🔊</div><div class="t"><b>اسمع واختار</b><small>اسمع الكلمة بالصوت المسجّل واختار المكتوب الصح</small></div></div>
+ <div class="lv" onclick="sgStart('${lid}','match')"><div class="n" style="background:none;font-size:28px">🔗</div><div class="t"><b>طابق الكلمة بمعناها</b><small>وصّل كل كلمة بالمعنى بتاعها</small></div></div>
+ <div class="lv" onclick="sgStart('${lid}','build')"><div class="n" style="background:none;font-size:28px">🧩</div><div class="t"><b>ركّب الكلمة</b><small>رتّب الحروف عشان تتكون الكلمة</small></div></div></div>`;
+ $("#nav").style.display="none";window.scrollTo(0,0)}
+function sgStart(target,kind){
+ const words=sgWords(target);
+ if(words.length<3){alert("مفيش كلمات كفاية في الدرس ده للعبة");return}
+ if(SG){clearTimeout(SG.to);SG=null}
+ const p=sgPool(target);
+ SG={target,kind,sc:0,lid:p.lid,pool:words,run:Date.now()+Math.random(),n:"sg_"+kind+(p.lid?"_"+p.lid:"_"+p.sub.id)};
+ if(kind=="listen"){SG.q=shuffle(words).slice(0,6);SG.i=0;sgListenRound()}
+ else if(kind=="match"){SG.rounds=Math.min(5,Math.floor(words.length));SG.done=0;sgMatchRound()}
+ else if(kind=="build"){const ok=words.filter(w=>/^[\u0621-\u064A]{3,9}$/.test(w[0]));SG.q=shuffle(ok.length?ok:words).slice(0,5);SG.i=0;sgBuildRound()}}
+/* --- 1) اسمع واختار --- */
+function sgListenRound(){
+ if(!SG||!SG.q)return;
+ if(SG.i>=SG.q.length)return sgFinish();
+ const run=SG.run;
+ const w=SG.q[SG.i];
+ const opts=pickN(SG.pool.map(x=>x[0]),w[0],Math.min(4,SG.pool.length));
+ $("#app").innerHTML=sgTop(`اسمع واختار (${SG.i+1}/${SG.q.length})`)+
+ `<div class="card" style="text-align:center"><div style="font-size:56px">🔊</div><p class="hint">اسمع الكلمة واختار المكتوب صح</p>
+ <button class="btn sec small" style="margin:0 auto 12px;display:block" onclick="say(SG.q[SG.i][0])">🔊 اسمع تاني</button>
+ <div class="grid" style="grid-template-columns:1fr;gap:10px">${opts.map(o=>`<div class="opt" data-o="${esc(o)}" style="font-size:26px;padding:14px 10px">${esc(o)}</div>`).join("")}</div></div>`;
+ $("#nav").style.display="none";window.scrollTo(0,0);
+ say(w[0]);
+ document.querySelectorAll("#app .opt").forEach(e=>e.onclick=()=>{
+  if(!SG||!SG.q||SG.run!=run||SG.lock)return;SG.lock=1;const ok=e.dataset.o==w[0];
+  e.classList.add(ok?"ok":"no");
+  if(ok){sgSetSc(2)}else{sgSetSc(-1);document.querySelectorAll("#app .opt").forEach(x=>{if(x.dataset.o==w[0])x.classList.add("ok")})}
+  say(w[0]);
+  SG.to=setTimeout(()=>{if(!SG||SG.run!=run||!SG.q)return;SG.lock=0;SG.i++;sgListenRound()},ok?900:1800)})}
+/* --- 2) طابق الكلمة بمعناها --- */
+function sgMatchRound(){
+ if(!SG)return;
+ if(SG.done>=SG.rounds)return sgFinish();
+ const run=SG.run;
+ const pairs=shuffle(SG.pool).slice(0,SG.rounds);
+ SG.pairs=pairs;SG.selL=null;SG.selR=null;SG.found=0;
+ const left=pairs.map((p,i)=>({i,t:p[1]})),right=pairs.map((p,i)=>({i,t:p[0]}));
+ $("#app").innerHTML=sgTop(`طابق الكلمة والمعنى (${SG.found}/${pairs.length})`)+
+ `<div class="card"><p class="hint" style="text-align:right">اضغط على الكلمة وبعدها المعنى اللي يناسبها</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+  <div style="display:flex;flex-direction:column;gap:8px">${shuffle(right).map(x=>`<div class="opt" data-r="${x.i}" style="font-size:20px;padding:10px 8px">${esc(x.t)}</div>`).join("")}</div>
+  <div style="display:flex;flex-direction:column;gap:8px">${shuffle(left).map(x=>`<div class="opt" data-l="${x.i}" style="font-size:15px;padding:10px 8px;line-height:1.6;text-align:right">${esc(x.t)}</div>`).join("")}</div>
+ </div></div>`;
+ $("#nav").style.display="none";window.scrollTo(0,0);
+ const clearSel=()=>{document.querySelectorAll("#app .opt").forEach(x=>{if(!x.dataset.f)x.style.background=""});SG.selL=null;SG.selR=null};
+ document.querySelectorAll("#app [data-l]").forEach(e=>e.onclick=()=>{
+  if(!SG||SG.run!=run||e.dataset.f)return;document.querySelectorAll("#app [data-l]").forEach(x=>{if(!x.dataset.f)x.style.background=""});
+  e.style.background="#e2f1ef";SG.selL=+e.dataset.l;sgTryMatch()});
+ document.querySelectorAll("#app [data-r]").forEach(e=>e.onclick=()=>{
+  if(!SG||SG.run!=run||e.dataset.f)return;document.querySelectorAll("#app [data-r]").forEach(x=>{if(!x.dataset.f)x.style.background=""});
+  e.style.background="#e2f1ef";SG.selR=+e.dataset.r;sgTryMatch()})}
+function sgTryMatch(){
+ if(!SG||SG.selL==null||SG.selR==null)return;
+ const l=SG.selL,r=SG.selR;SG.selL=null;SG.selR=null;
+ const elL=document.querySelector(`#app [data-l="${l}"]`),elR=document.querySelector(`#app [data-r="${r}"]`);
+ if(l==r){elL.dataset.f=1;elR.dataset.f=1;elL.classList.add("ok");elR.classList.add("ok");elL.style.background="";elR.style.background="";sgSetSc(2);SG.found++;SG.done++;
+  say(SG.pairs[l][0]);
+  const t=document.querySelector("#app .top b");if(t)t.textContent=`طابق الكلمة والمعنى (${SG.found}/${SG.rounds})`;
+  if(SG.found>=SG.rounds){SG.to=setTimeout(()=>{if(SG&&SG.run==run){SG.found=0;sgMatchRound()}},1200)}}
+ else{sgSetSc(-1);[elL,elR].forEach(x=>{x.classList.add("no");setTimeout(()=>{x.classList.remove("no");x.style.background=""},450)})}}
+/* --- 3) ركّب الكلمة --- */
+function sgBuildRound(){
+ if(!SG||!SG.q)return;
+ if(SG.i>=SG.q.length)return sgFinish();
+ const run=SG.run;const w=SG.q[SG.i],chars=[...w[0]];
+ SG.pos=0;SG.mist=0;SG.chips=shuffle(chars.map((c,i)=>({c,i})));
+ if(chars.length>1&&SG.chips.every((c,j)=>c.i==j))SG.chips.reverse();
+ $("#app").innerHTML=sgTop(`ركّب الكلمة (${SG.i+1}/${SG.q.length})`)+
+ `<div class="card" style="text-align:center"><p class="hint" style="text-align:right">${esc(w[1])}</p>
+ <div class="big" id="slot" style="min-height:90px;font-size:46px"></div>
+ <p class="hint">اضغط الحروف بالترتيب</p>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center" id="chips">${SG.chips.map((c,j)=>`<div class="opt" style="padding:8px 16px;font-size:36px" data-j="${j}">${esc(c.c)}</div>`).join("")}</div>
+ <button class="btn sec small" style="margin:14px auto 0;display:block" onclick="say(SG.q[SG.i][0])">🔊 اسمع الكلمة</button></div>`;
+ $("#nav").style.display="none";window.scrollTo(0,0);
+ const slot=$("#slot");
+ document.querySelectorAll("#chips .opt").forEach(e=>e.onclick=()=>{
+  if(!SG||!SG.q||SG.run!=run||SG.lock)return;const c=SG.chips[+e.dataset.j];if(!c||e.style.visibility=="hidden")return;
+  if(c.i==SG.pos){e.style.visibility="hidden";slot.innerHTML+=`<span class="sy c${SG.pos%5}">${esc(c.c)}</span>`;SG.pos++;
+   if(SG.pos==chars.length){SG.lock=1;sgSetSc(SG.mist?1:3);say(w[0]);SG.to=setTimeout(()=>{if(!SG||SG.run!=run||!SG.q)return;SG.lock=0;SG.i++;sgBuildRound()},1100)}}
+  else{SG.mist++;e.classList.add("no");setTimeout(()=>e.classList.remove("no"),400)}})}
 
 /* ============ STATE ============ */
 const KEY="qr_arabic_v1";

@@ -123,6 +123,196 @@ const LEVELS=[
 {id:11,title:"ال التعريف",desc:"الشَّمْسُ، الْقَمَرُ",items:L11},
 {id:12,title:"جمل قصيرة",desc:"اقرأ جملة كلمة كلمة",items:SENT}
 ];
+/* ===== المستوى الثاني: القراءة والكلمات (أصعب من المستوى الأول) ===== */
+const L2D=[
+{id:13,t:"مدود طويلة",d:"كلمات فيها ألف وواو وياء ممدودة",w:[
+["كِتَابَة","لما تكتب حاجة بإيدك","كِ|تَا|بَة"],
+["قِرَاءَة","لما تقرا كلام مكتوب","قِ|رَا|ءَة"],
+["مِفْتَاح","بنفتح بيه الباب","مِفْ|تَاح"],
+["سَاعَة","بتقول لنا الوقت","سَا|عَة"],
+["نَافِذَة","الشباك اللي بنشوف منه","نَا|فِ|ذَة"],
+["طَاوِلَة","بنتاكل عليها","طَا|وِ|لَة"],
+["مَرْوَحَة","بتلف وبتعمل هوا","مَرْ|وَحَة"],
+["حَاسُوب","الكمبيوتر","حَا|سُوب"],
+["مِلْعَقَة","بناكل بيها","مِلْ|عَ|قَة"],
+["فَانُوس","نور بنشيله في إيدنا","فَا|نُوس"]],
+x:["فَتَحَ أَحْمَدُ الْبَابَ بِالْمِفْتَاحِ.","عَلَى الطَّاوِلَةِ كِتَابٌ وَقَلَمٌ."]},
+
+{id:14,t:"الشدة مع المد",d:"مُعَلِّمَة، كُرَّاسَة، دَرَّاجَة",w:[
+["مُعَلِّمَة","الست اللي بتعلّمنا","مُ|عَلْ|لِ|مَة"],
+["مُدَرِّسَة","زي المعلمة","مُ|دَرْ|رِ|سَة"],
+["كُرَّاسَة","بنتكتب فيها","كُ|رَّا|سَة"],
+["دَرَّاجَة","بنسوقها بالرجلين","دَ|رَّا|جَة"],
+["سَيَّارَة","بتسير على أربع عجلات","سَ|يَّا|رَة"],
+["مِقَصّ","بنقص بيه الورق","مِ|قَصّ"],
+["طَبَّاخ","اللي بيعمل الأكل","طَ|بَّاخ"],
+["فَلَّاح","اللي بيشتغل في الأرض","فَ|لَّاح"],
+["خَيَّاط","اللي بيخيط الهدوم","خَ|يَّاط"],
+["حَدَّاد","اللي بيشتغل في الحديد","حَ|دَّاد"]],
+x:["الْمُعَلِّمَةُ تَكْتُبُ عَلَى السَّبُّورَةِ.","الدَّرَّاجَةُ جَدِيدَةٌ وَجَمِيلَةٌ."]},
+
+{id:15,t:"التنوين",d:"كِتَابٌ، بَيْتٍ، وَلَدًا",w:[
+["كِتَابٌ","كتاب واحد","كِ|تَابٌ"],
+["بَيْتٍ","في بيت واحد","بَيْ|تٍ"],
+["وَلَدًا","شوفت ولد","وَلَ|دًا"],
+["مَدْرَسَةٌ","مدرسة واحدة","مَدْ|رَ|سَةٌ"],
+["شَجَرَةٍ","تحت شجرة","شَ|جَ|رَةٍ"],
+["قَلَمًا","معايا قلم","قَلَ|مًا"],
+["بَابٌ","باب واحد","بَابٌ"],
+["عُصْفُورٌ","طير صغير","عُصْ|فُورٌ"],
+["زَهْرَةً","شوفت زهرة","زَهْ|رَةً"],
+["نَجْمٌ","نجمة في السما","نَجْ|مٌ"]],
+x:["فِي الْفَصْلِ بَابٌ كَبِيرٌ.","رَأَيْتُ وَلَدًا يَلْعَبُ فِي الْحَدِيقَةِ."]},
+
+{id:16,t:"اللام الشمسية والقمرية",d:"الشَّمْس والقَمَر: اللام بتتقال ولا بتختفي",w:[
+["الشَّمْس","النور اللي في السما بالنهار",["ال","شَّمْس"]],
+["الْقَمَر","اللي بينوّر بالليل",["الْ","قَ","مَر"]],
+["النَّجْم","نقطة نور في السما بالليل",["ال","نَّجْم"]],
+["الْبَحْر","مياه كبيرة مالحة",["الْ","بَحْر"]],
+["الرَّجُل","الشخص الكبير",["ال","رَّ","جُل"]],
+["الْوَلَد","الطفل",["الْ","وَ","لَد"]],
+["الطَّالِب","اللي بيروح المدرسة",["ال","طَّا","لِب"]],
+["الْكِتَاب","بنقرا منه",["الْ","كِ","تَاب"]],
+["الصَّبَاح","أول النهار",["ال","صَّ","بَاح"]],
+["الْحَدِيقَة","مكان فيه زرع وشجر",["الْ","حَ","دِي","قَة"]]],
+x:["الشَّمْسُ تُشْرِقُ فِي الصَّبَاحِ.","الْقَمَرُ يُنِيرُ فِي اللَّيْلِ."]},
+
+{id:17,t:"التاء المربوطة والألف المقصورة",d:"ة / ت / ى في آخر الكلمة",w:[
+["حَدِيقَة","مكان فيه زرع وشجر","حَ|دِي|قَة"],
+["مَدْرَسَة","بنروحها كل يوم","مَدْ|رَ|سَة"],
+["وَرَقَة","بنكتب عليها","وَ|رَ|قَة"],
+["زَهْرَة","حاجة حلوة ريحتها","زَهْ|رَة"],
+["سَبُّورَة","بنكتب عليها في الفصل","سَبْ|بُو|رَة"],
+["بِنْت","الطفلة","بِنْت"],
+["بَيْت","بنعيش فيه","بَيْت"],
+["كُرْسِي","بنقعد عليه","كُرْ|سِي"],
+["مُسْتَشْفَى","مكان بيعالجوا فيه","مُسْ|تَشْ|فَى"],
+["فَتَى","الولد الصغير","فَ|تَى"]],
+x:["فِي الْمَدْرَسَةِ حَدِيقَةٌ جَمِيلَةٌ.","الْوَرَقَةُ عَلَى الْمَكْتَبِ."]},
+
+{id:18,t:"الهمزة",d:"أ / إ / ؤ / ئ",w:[
+["أَب","بابا",["أَب"]],
+["أُمّ","ماما",["أُمّ"]],
+["إِبْرَة","بنخيط بيها",["إِبْ","رَة"]],
+["سُؤَال","حاجة بتسألها",["سُ","ؤَال"]],
+["مَاء","بنشربه",["مَاء"]],
+["شَيْء","أي حاجة",["شَيْء"]],
+["رَأْس","أول الجسم",["رَأْس"]],
+["فَأْر","حيوان صغير بيخافوا منه",["فَأْر"]],
+["بِئْر","حفرة فيها مياه",["بِئْر"]],
+["مَسْؤُول","اللي عليه مسؤولية",["مَسْ","ؤُول"]]],
+x:["أَبِي يَعْمَلُ فِي الْمَزْرَعَةِ.","شَرِبْتُ مَاءً بَارِدًا."]},
+
+{id:19,t:"كلمات طويلة",d:"كلمات من ٤ مقاطع",w:[
+["مُسْتَقْبَل","اللي جاي بعد النهارده","مُسْ|تَقْ|بَل"],
+["مِحْفَظَة","بنشيل فيها الكتب","مِحْ|فَ|ظَة"],
+["مِسْطَرَة","بنرسم بيها خطوط","مِسْ|طَ|رَة"],
+["مِصْبَاح","بيدي نور","مِصْ|بَاح"],
+["مُهَنْدِس","اللي بيصمّم المباني","مُ|هَنْ|دِس"],
+["مَجْمُوعَة","أكتر من واحد مع بعض","مَجْ|مُو|عَة"],
+["مَكْتَبَة","مكان فيه كتب كتير","مَكْ|تَ|بَة"],
+["مُسَابَقَة","اللي بيكسب فيها حد","مُ|سَا|بَ|قَة"],
+["مُوَظَّف","اللي بيشتغل في مكتب","مُ|وَظْ|ظَف"],
+["مُحَاضَرَة","حد بيتكلم ويشرح للناس","مُ|حَا|ضَ|رَة"]],
+x:["الْمُهَنْدِسُ يَرْسُمُ الْمَبْنَى.","فِي الْمَكْتَبَةِ كُتُبٌ كَثِيرَةٌ."]},
+
+{id:20,t:"جمل طويلة",d:"جمل من ٧ لـ ١٠ كلمات",w:[],x:[
+"ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ مُبَكِّرًا فِي الصَّبَاحِ.",
+"جَلَسَ الطُّلَّابُ فِي الْفَصْلِ وَاسْتَمَعُوا إِلَى الْمُعَلِّمَةِ.",
+"بَعْدَ الْمَدْرَسَةِ رَجَعَ الْوَلَدُ إِلَى الْبَيْتِ وَلَعِبَ مَعَ أَخِيهِ.",
+"فِي الْحَدِيقَةِ شَجَرَةٌ كَبِيرَةٌ وَأَزْهَارٌ مُلَوَّنَةٌ جَمِيلَةٌ.",
+"قَرَأَتْ مَرْيَمُ قِصَّةً جَمِيلَةً ثُمَّ كَتَبَتْ عَنْهَا كَلِمَاتٍ.",
+"يُحِبُّ الْأَطْفَالُ أَنْ يَلْعَبُوا فِي الْمَلْعَبِ بَعْدَ الدَّرْسِ.",
+"سَاعَدَ الْوَلَدُ أُمَّهُ فِي الْمَطْبَخِ ثُمَّ جَلَسَ لِيَأْكُلَ.",
+"الْقِطَّةُ الصَّغِيرَةُ تَنَامُ عَلَى الْكُرْسِيِّ أَمَامَ الْبَابِ."]},
+
+{id:21,t:"علامات الترقيم",d:"النقطة والفاصلة والسؤال والتعجب",w:[
+["نُقْطَة","بنحطها في آخر الجملة","نُقْ|طَة"],
+["فَاصِلَة","وقفة صغيرة في وسط الكلام","فَا|صِ|لَة"],
+["اسْتِفْهَام","علامة السؤال","اسْ|تِفْ|هَام"],
+["تَعَجُّب","علامة الاندهاش","تَ|عَجْ|جُب"],
+["جُمْلَة","كلام كامل ليه معنى","جُمْ|لَة"],
+["مُفْرَدَة","كلمة واحدة","مُفْ|رَ|دَة"],
+["فِقْرَة","مجموعة جمل مع بعض","فِقْ|رَة"],
+["عُنْوَان","اسم الموضوع في الأول","عُنْ|وَان"]],
+x:["أَيْنَ ذَهَبَ أَحْمَدُ؟","مَا أَجْمَلَ هَذِهِ الْحَدِيقَةَ!","قَرَأْتُ الدَّرْسَ، ثُمَّ كَتَبْتُ الْوَاجِبَ.","الْقِطَّةُ تَشْرَبُ اللَّبَنَ."]},
+
+{id:22,t:"فهم مقروء: قصة",d:"اقرا القصة وبعدها جاوب ٥ أسئلة",w:[],x:[
+"كَانَ أَحْمَدُ يَلْعَبُ فِي الْحَدِيقَةِ فَوَجَدَ عُصْفُورًا صَغِيرًا لَا يَقْدِرُ أَنْ يَطِيرَ.",
+"حَمَلَهُ أَحْمَدُ إِلَى الْبَيْتِ وَوَضَعَهُ فِي صُنْدُوقٍ صَغِيرٍ.",
+"أَحْضَرَتْ أُمُّهُ مَاءً وَحَبًّا لِلْعُصْفُورِ، وَقَالَتْ لَهُ: ارْفُقْ بِهِ حَتَّى يَكْبَرَ.",
+"فِي كُلِّ صَبَاحٍ كَانَ أَحْمَدُ يَفْتَحُ الصُّنْدُوقَ لِيَرَى صَدِيقَهُ الصَّغِيرَ.",
+"بَعْدَ أُسْبُوعَيْنِ صَارَ الْعُصْفُورُ قَوِيًّا وَفَتَحَ جَنَاحَيْهِ.",
+"فَتَحَ أَحْمَدُ النَّافِذَةَ وَقَالَ: اذْهَبْ يَا صَدِيقِي، وَعُدْ لِزِيَارَتِي.",
+"طَارَ الْعُصْفُورُ إِلَى الشَّجَرَةِ وَغَنَّى صَوْتًا جَمِيلًا، وَفَرِحَ أَحْمَدُ كَثِيرًا."],
+q:[
+["فِيمَ كَانَ أَحْمَدُ يَلْعَبُ؟",["فِي الْحَدِيقَةِ","فِي الْمَدْرَسَةِ","فِي الْمَكْتَبَةِ"],0,"القصة بدأت: كان يلعب في الحديقة."],
+["مَاذَا وَجَدَ أَحْمَدُ؟",["عُصْفُورًا صَغِيرًا","قِطَّةً صَغِيرَةً","كُرَةً جَدِيدَةً"],0,"وجد عصفورًا صغيرًا لا يقدر أن يطير."],
+["أَيْنَ وَضَعَهُ؟",["فِي صُنْدُوقٍ صَغِيرٍ","فِي الْحَدِيقَةِ","فِي الْمَدْرَسَةِ"],0,"حمله إلى البيت ووضعه في صندوق صغير."],
+["مَاذَا قَالَتْ لَهُ أُمُّهُ؟",["ارْفُقْ بِهِ حَتَّى يَكْبَرَ","اتْرُكْهُ عَلَى الْأَرْضِ","بِعْهُ فِي السُّوقِ"],0,"قالت له: ارفق به حتى يكبر."],
+["لِمَاذَا فَتَحَ أَحْمَدُ النَّافِذَةَ؟",["لِيَطِيرَ الْعُصْفُورُ وَيَعُودَ لِزِيَارَتِهِ","لِيَدْخُلَ الْهَوَاءُ","لِيَرَى الشَّارِعَ"],0,"فتح النافذة ليطلق العصفور بعد ما قوي."]]},
+
+{id:23,t:"فهم مقروء: نص معلوماتي",d:"اقرا عن النحل وبعدها جاوب",w:[],x:[
+"النَّحْلُ حَشَرَةٌ صَغِيرَةٌ تَعِيشُ مَعَ بَعْضِهَا فِي خَلِيَّةٍ.",
+"فِي كُلِّ خَلِيَّةٍ مَلِكَةٌ وَاحِدَةٌ، وَعَدَدٌ كَبِيرٌ مِنَ النَّحْلَاتِ الْعَامِلَاتِ.",
+"تَخْرُجُ النَّحْلَةُ فِي الصَّبَاحِ لِتَبْحَثَ عَنِ الْأَزْهَارِ، وَتَعُودُ إِلَى الْخَلِيَّةِ بِالرَّحِيقِ.",
+"مِنَ الرَّحِيقِ يَصْنَعُ النَّحْلُ الْعَسَلَ، وَهُوَ طَعَامٌ مُفِيدٌ لِلْإِنْسَانِ.",
+"وَالنَّحْلُ أَيْضًا يَنْقُلُ حُبُوبَ اللِّقَاحِ بَيْنَ الْأَزْهَارِ، فَتُثْمِرُ النَّبَاتَاتُ.",
+"لِذَلِكَ يَقُولُ الْعُلَمَاءُ: إِذَا مَاتَ النَّحْلُ ضَاعَ طَعَامُ النَّاسِ."],
+q:[
+["أَيْنَ يَعِيشُ النَّحْلُ؟",["فِي خَلِيَّةٍ","فِي الْبَحْرِ","فِي الْكُتُبِ"],0,"النحل يعيش مع بعضه في خلية."],
+["كَمْ مَلِكَةً فِي كُلِّ خَلِيَّةٍ؟",["مَلِكَةٌ وَاحِدَةٌ","خَمْسُ مَلِكَاتٍ","عَشْرُ مَلِكَاتٍ"],0,"في كل خلية ملكة واحدة."],
+["مِنْ أَيْنَ يَصْنَعُ النَّحْلُ الْعَسَلَ؟",["مِنَ الرَّحِيقِ","مِنَ الْمَاءِ","مِنَ الْحَبِّ"],0,"من الرحيق يصنع العسل."],
+["مَا فَائِدَةُ النَّحْلِ لِلنَّبَاتَاتِ؟",["يَنْقُلُ حُبُوبَ اللِّقَاحِ","يَأْكُلُ الْأَوْرَاقَ","يَقْطَعُ الْأَزْهَارَ"],0,"ينقل حبوب اللقاح فتثمر النباتات."],
+["مَاذَا يَقُولُ الْعُلَمَاءُ عَنِ النَّحْلِ؟",["إِذَا مَاتَ النَّحْلُ ضَاعَ طَعَامُ النَّاسِ","النَّحْلُ لَا يَنْفَعُ","النَّحْلُ يَعِيشُ وَحْدَهُ"],0,"العلماء يقولون إن موت النحل يضيع طعام الناس."]]},
+
+{id:24,t:"مراجعة وتحدي",d:"كلمات من كل الدروس وجمل أصعب",w:[
+["الْمُسْتَشْفَى","مكان العلاج","الْمُسْ|تَشْ|فَى"],
+["اسْتِعْدَاد","اللي بنعمله قبل ما نبدأ","اسْ|تِعْ|دَاد"],
+["مُسْتَوْدَع","مكان بنخزن فيه الحاجات","مُسْ|تَوْ|دَع"],
+["الْمَسْؤُولِيَّة","اللي لازم نعمله ونسأل عنه","الْمَسْ|ؤُو|لِيَّة"],
+["الْمُسْتَقْبَل","اللي جاي بعد النهارده","الْمُسْ|تَقْ|بَل"],
+["مُذَكَّرَة","ورقة فيها ملاحظات","مُ|ذَكْ|كَ|رَة"],
+["صَدَاقَة","بين الناس اللي بيحبوا بعض","صَ|دَا|قَة"],
+["كَرَامَة","احترام الإنسان لنفسه","كَ|رَا|مَة"]],
+x:["فِي الْمُسْتَقْبَلِ أُرِيدُ أَنْ أَكُونَ مُهَنْدِسًا نَاجِحًا فِي بِلَادِي.",
+"الْمُسَابَقَةُ بَدَأَتْ بَعْدَ اسْتِعْدَادٍ طَوِيلٍ مِنَ الطُّلَّابِ.",
+"الصَّدَاقَةُ الْحَقِيقِيَّةُ تُبْنَى عَلَى الصِّدْقِ وَالْكَرَامَةِ."]}
+];
+/* ---- builder: level 2 lessons from L2D ---- */
+const LEVELS2=L2D.map((L,i)=>{
+ const items=[];
+ L.w.forEach((w,j)=>items.push({t:w[0],s:w[0],p:Array.isArray(w[2])?w[2]:(w[2]||w[0]).split("|"),k:"N"+L.id+"w"+j,m:w[1]}));
+ (L.x||[]).forEach((s,j)=>items.push({t:s,s:s,p:s.replace(/[.،؟!]$/,"").split(" "),k:"N"+L.id+"s"+j,sent:1}));
+ return {id:L.id,title:L.t,desc:L.d,items:items,qs:L.q||null,lvl:2,n:i+1};
+});
+const ALL_LV=LEVELS.concat(LEVELS2);
+const lvName=lv=>lv.lvl==2?"٢-"+lv.n:""+lv.id;
+
+/* ---- فهم مقروء: أسئلة بعد الدرس ---- */
+let CQ=null;
+function startCQ(qs,title){CQ={q:shuffle(qs),i:0,ok:0,t:title};view="cquiz";render()}
+function vCQ(){
+ if(!CQ){go("levels");return}
+ if(CQ.i>=CQ.q.length){return cqEnd()}
+ const q=CQ.q[CQ.i],pc=Math.round(100*CQ.i/CQ.q.length);
+ const head=`<div class="top"><button class="x" onclick="if(confirm('تخرج من الأسئلة؟')){CQ=null;go('levels')}">✕</button><div class="bar"><i style="width:${pc}%"></i></div><span>${CQ.i+1}/${CQ.q.length}</span></div>`;
+ $("#app").innerHTML=head+`<div class="card"><p class="hint" style="text-align:right;font-size:14px">${esc(CQ.t)}</p><div class="big sent" style="font-size:26px;line-height:1.9;min-height:auto;padding:10px 0">${esc(q[0])}</div><div class="grid" style="grid-template-columns:1fr;gap:10px;margin-top:12px">`+q[1].map((o,j)=>`<div class="opt" id="c${j}" style="font-size:${o.length>22?20:26}px;padding:14px 10px;font-family:inherit" onclick="cqAns(${j})">${esc(o)}</div>`).join("")+`</div><div id="cfb" style="display:none;margin-top:12px;font-size:17px;line-height:1.8"></div></div>`;
+ $("#nav").style.display="none"}
+function cqAns(j){
+ if(CQ.lock)return;CQ.lock=1;const q=CQ.q[CQ.i],right=j==q[2];
+ const el=$("#c"+j);if(el)el.classList.add(right?"ok":"no");
+ if(!right){const g=$("#c"+q[2]);if(g)g.classList.add("ok")}
+ if(right){CQ.ok++;say(q[1][q[2]])}
+ const fb=$("#cfb");if(fb){fb.style.display="block";fb.style.background=right?"#dcfce7":"#ffe4e6";fb.style.padding="10px 12px";fb.style.borderRadius="12px";fb.innerHTML=(right?`<b style="color:var(--ok)">✅ صح</b>`:`<b style="color:var(--bad)">❌ غلط</b>`)+(q[3]?`<div style="color:var(--mut);margin-top:4px">${esc(q[3])}</div>`:"")}
+ setTimeout(()=>{CQ.lock=0;CQ.i++;render()},right?1000:2300)}
+function cqEnd(){
+ const ok=CQ.ok,n=CQ.q.length;
+ const d=S.days[today()]||(S.days[today()]={n:0,ok:0,min:0});d.n+=n;d.ok+=ok;addPts(ok*2);save();
+ const pr=ok==n?"🏆":ok>=n*.8?"🌟":ok>=n*.6?"👏":"💪";
+ $("#app").innerHTML=`<div class="card" style="text-align:center"><div class="praise">${pr}</div><h2>${ok} من ${n}</h2><p class="hint">+${ok*2} ⭐ نقاط</p><div class="stat" style="margin:14px 0"><div><b>${ok}</b><small>صح</small></div><div><b>${n-ok}</b><small>محتاج مراجعة</small></div><div><b>${Math.round(100*ok/n)}٪</b><small>النتيجة</small></div></div><button class="btn" onclick="CQ=null;go('levels')">رجوع للدروس</button><button class="btn sec" style="margin-top:8px" onclick="CQ=null;go('home')">الرئيسية</button></div>`;
+ $("#nav").style.display="none"}
+
 const PRAISE=["برافو! 👏","ممتاز! 🌟","شاطر! 💪","كمّل كده! 🔥","تمام جدًا! ✅"];
 
 /* ============ SUBJECTS DATA (علوم / دراسات) ============ */
@@ -720,14 +910,14 @@ function subjHomeCard(){
 const KEY="qr_arabic_v1";
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- S=Object.assign({photos:[],name:"",stats:{},days:{},stumble:{},rate:0.7,level:1},S||{})}
+ S=Object.assign({photos:[],name:"",stats:{},days:{},stumble:{},rate:0.7,level:1,lvSel:1},S||{})}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 load();
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const st=k=>S.stats[k]||(S.stats[k]={ok:0,bad:0,last:0});
 const mastered=it=>{const x=S.stats[it.k];return x&&x.ok>=2&&x.last==1};
 const lvPct=lv=>Math.round(100*lv.items.filter(mastered).length/lv.items.length);
-function curLevel(){for(const lv of LEVELS){if(lvPct(lv)<80)return lv}return LEVELS[LEVELS.length-1]}
+function curLevel(){for(const lv of ALL_LV){if(lvPct(lv)<80)return lv}return ALL_LV[ALL_LV.length-1]}
 function streak(){let n=0;const d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);
  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
 /* ============ AUDIO ============ */
@@ -765,7 +955,7 @@ function render(){
  $("#sub").textContent=S.name?`أهلاً يا ${S.name} 👋`:"تدرّب كل يوم ١٠ دقايق، وهتتحسن";
  $("#nav").innerHTML=TABS.map(t=>`<button class="${view==t[0]?"on":""}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join("");
  $("#nav").style.display=(sess||(typeof G!="undefined"&&G)||["squiz","units","lesson"].includes(view))?"none":"flex";
- ({home:vHome,levels:vLevels,letters:vLetters,words:vWords,games:vGames,parent:vParent,practice:vPractice,done:vDone,extra:vExtra,words:vWords,subj:vSubj,units:vSubjUnits,lesson:vLesson,squiz:vSubjQuiz})[view]();
+ ({home:vHome,levels:vLevels,letters:vLetters,words:vWords,games:vGames,parent:vParent,practice:vPractice,done:vDone,extra:vExtra,words:vWords,subj:vSubj,units:vSubjUnits,lesson:vLesson,squiz:vSubjQuiz,cquiz:vCQ})[view]();
  window.scrollTo(0,0)}
 function go(v){if(typeof G!="undefined"&&G){clearInterval(G.tm);clearInterval(G.sp);clearTimeout(G.to);G=null}view=v;sess=null;render()}
 function audioBanner(){return audioOK()?"":`<div class="banner">🔇 الصوت العربي مش متاح على الموبايل ده. التطبيق شغّال بدونه، لكن للسماع روح إعدادات الموبايل &gt; إمكانية الوصول &gt; تحويل النص إلى كلام، ونزّل صوت اللغة العربية. بعدها افتح التطبيق تاني.</div>`}
@@ -776,12 +966,17 @@ function vHome(){
  <div class="card">${S.photos.length?`<img class="hero" src="${rndPhoto()}">`:""}<div class="stat"><div><b>${streak()}</b><small>أيام ورا بعض 🔥</small></div><div><b>${td?td.n:0}</b><small>تمارين النهارده</small></div><div><b>${pend}</b><small>كلمات محتاجة مراجعة</small></div></div></div>
  <div class="card"><h2>تمرين النهارده</h2><p class="hint" style="text-align:right">حوالي ١٠ دقايق: من درس «${cl.title}» + مراجعة كلماتك الصعبة</p>
  <button class="btn" onclick="startToday()">▶ ابدأ تمرين النهارده</button></div>
- <div class="card"><h2>مستواك الحالي</h2><div class="lv cur" onclick="startLevel(${cl.id})"><div class="n">${cl.id}</div><div class="t"><b>${cl.title}</b><small>${cl.desc}</small><div class="bar" style="margin-top:6px"><i style="width:${lvPct(cl)}%"></i></div></div></div></div>
+ <div class="card"><h2>مستواك الحالي</h2><div class="lv cur" onclick="startLevel(${cl.id})"><div class="n" style="font-size:15px">${lvName(cl)}</div><div class="t"><b>${cl.title}</b><small>${cl.desc}</small><div class="bar" style="margin-top:6px"><i style="width:${lvPct(cl)}%"></i></div></div></div></div>
  ${subjHomeCard()}<div class="card"><h2>📷 صوري</h2><p class="hint" style="text-align:right">الصور بتتحفظ على الموبايل ده بس ومش بتترفع على النت.</p>${S.photos.length?`<div class="ph">${S.photos.map((p,i)=>`<img src="${p}" onclick="if(confirm('مسح الصورة؟')){S.photos.splice(${i},1);save();render()}">`).join("")}</div>`:""}<label class="btn sec" style="text-align:center">➕ أضف صورة من الموبايل<input type="file" accept="image/*" multiple hidden onchange="addPhotos(this)"></label></div>
  <div class="card"><h2>📲 تثبيت كتطبيق</h2><p class="hint" style="text-align:right">لو أندرويد: نزّل ملف التطبيق واضغط عليه (اسمح بالتثبيت من المتصفح لو طلب).</p><a class="btn sec" style="text-align:center;text-decoration:none" href="abram.apk" download>⬇️ تحميل التطبيق (APK)</a></div>
  <div class="card"><h2>🎯 تمرين تمييز الحروف</h2><p class="hint" style="text-align:right">شوف الحرف في وسط الكلمة واختار هو مين</p><button class="btn sec" onclick="startQuiz()">ابدأ</button></div>`}
 function vLevels(){
- $("#app").innerHTML=`<div class="card"><h2>الدروس بالترتيب</h2>`+LEVELS.map(lv=>`<div class="lv ${curLevel().id==lv.id?"cur":""}" onclick="startLevel(${lv.id})"><div class="n">${lv.id}</div><div class="t"><b>${lv.title}</b><small>${lv.desc}</small><div class="bar" style="margin-top:6px"><i style="width:${lvPct(lv)}%"></i></div></div><div>${lvPct(lv)}٪</div></div>`).join("")+`</div>`}
+ const sel=+S.lvSel||1,set=sel==2?LEVELS2:LEVELS;
+ const pctOf=arr=>{const tot=arr.reduce((a,l)=>a+l.items.length,0),ok=arr.reduce((a,l)=>a+l.items.filter(mastered).length,0);return tot?Math.round(100*ok/tot):0};
+ $("#app").innerHTML=`<div class="card"><h2>المستويات</h2>
+ <div class="row" style="margin-bottom:10px"><button class="btn ${sel==1?"":"sec"}" onclick="S.lvSel=1;save();render()">المستوى ١</button><button class="btn ${sel==2?"":"sec"}" onclick="S.lvSel=2;save();render()">المستوى ٢</button></div>
+ <p class="hint" style="text-align:right;margin-bottom:0">${sel==1?"الأساسيات: الحروف والحركات والمدود والسكون والتنوين والشدة":"أصعب درجة: كلمات أطول، تنوين وشدة مع المد، جمل أطول، وفهم مقروء"}<br>خلّصت <b>${pctOf(set)}٪</b> من ${sel==1?"المستوى ١":"المستوى ٢"}</p></div>
+ <div class="card"><h2>${sel==1?"المستوى ١":"المستوى ٢"} — الدروس بالترتيب</h2>`+set.map((lv,i)=>`<div class="lv ${(sel==1&&curLevel().id==lv.id)?"cur":""}" onclick="startLevel(${lv.id})"><div class="n">${i+1}</div><div class="t"><b>${lv.title}</b><small>${lv.desc}</small><div class="bar" style="margin-top:6px"><i style="width:${lvPct(lv)}%"></i></div></div><div>${lvPct(lv)}٪</div></div>`).join("")+`</div>`}
 function vLetters(){
  let h=`<div class="card"><h2>الحروف الهجائية</h2><p class="hint" style="text-align:right">اضغط على أي حرف لتشوف شكله وتسمعه. الأخضر = حفظته.</p>`;
  SIM.forEach(g=>{h+=`<h3>حروف شكلها قريب</h3><div class="grid">`+g.map(c=>{const l=LET.find(x=>x[0]==c);return `<div class="lt ${mastered({k:"L"+c})?"m":""}" onclick="showLetter('${c}')">${c}<small>${l[1]}</small></div>`}).join("")+`</div>`});
@@ -803,13 +998,13 @@ function vWords(){
 function last14(){const a=[];const d=new Date();d.setDate(d.getDate()-13);for(let i=0;i<14;i++){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");a.push([k,S.days[k]?S.days[k].n:0,d.getDay()]);d.setDate(d.getDate()+1)}return a}
 function report(){const cl=curLevel(),dd=Object.keys(S.days).length,tot=Object.values(S.days).reduce((a,b)=>a+b.n,0),ok=Object.values(S.days).reduce((a,b)=>a+b.ok,0);
  const hard=Object.entries(S.stumble).filter(x=>x[1].good<2).sort((a,b)=>b[1].count-a[1].count).slice(0,10).map(x=>x[0]);
- return `تقرير القراءة - تطبيق ابرام${S.name?" - "+S.name:""}\nأيام التدريب: ${dd} | الأيام المتتالية: ${streak()}\nإجمالي التمارين: ${tot} | الصح: ${tot?Math.round(100*ok/tot):0}٪\nالدرس الحالي: ${cl.id}) ${cl.title} (${lvPct(cl)}٪)\nكلمات صعبة: ${hard.join("، ")||"لا يوجد"}`}
+ return `تقرير القراءة - تطبيق ابرام${S.name?" - "+S.name:""}\nأيام التدريب: ${dd} | الأيام المتتالية: ${streak()}\nإجمالي التمارين: ${tot} | الصح: ${tot?Math.round(100*ok/tot):0}٪\nالدرس الحالي: ${lvName(cl)}) ${cl.title} (${lvPct(cl)}٪)\nكلمات صعبة: ${hard.join("، ")||"لا يوجد"}`}
 function vParent(){
  const l14=last14(),mx=Math.max(5,...l14.map(x=>x[1])),dn=["ح","ن","ث","ر","خ","ج","س"];
  $("#app").innerHTML=`<div class="card"><h2>👨‍👩‍👦 صفحة ولي الأمر</h2>
  <div class="stat"><div><b>${Object.keys(S.days).length}</b><small>أيام تدريب</small></div><div><b>${streak()}</b><small>متتالية</small></div><div><b>${Object.values(S.stumble).filter(w=>w.good<2).length}</b><small>كلمات صعبة</small></div><div><b>${S.pts||0}</b><small>نقاط الألعاب</small></div></div>
  <h3>آخر ١٤ يوم (عدد التمارين)</h3><div class="days">${l14.map(x=>`<div class="${x[0]==today()?"t":""}" style="height:${Math.max(4,80*x[1]/mx)}px"></div>`).join("")}</div><div class="dl">${l14.map(x=>`<span>${dn[x[2]]}</span>`).join("")}</div></div>
- <div class="card"><h2>التقدم في الدروس</h2>${LEVELS.map(lv=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${lv.id}) ${lv.title}</span><span>${lvPct(lv)}٪</span></div><div class="bar"><i style="width:${lvPct(lv)}%"></i></div></div>`).join("")}</div>
+ <div class="card"><h2>التقدم في الدروس</h2>${ALL_LV.map(lv=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${lvName(lv)}) ${lv.title}</span><span>${lvPct(lv)}٪</span></div><div class="bar"><i style="width:${lvPct(lv)}%"></i></div></div>`).join("")}</div>
  ${subjHomeCard()}<div class="card"><h2>أصعب الكلمات</h2>${Object.entries(S.stumble).filter(x=>x[1].good<2).sort((a,b)=>b[1].count-a[1].count).slice(0,12).map(x=>`<span class="w">${esc(x[0])} <small style="font-size:13px">×${x[1].count}</small></span>`).join("")||"<p class='hint'>لا يوجد</p>"}</div>
  <div class="card"><h2>إرسال تقرير</h2><pre style="white-space:pre-wrap;font-family:inherit;background:#f6faf9;padding:10px;border-radius:12px;font-size:14px">${esc(report())}</pre>
  <a class="btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(report())}">إرسال على واتساب</a></div>
@@ -828,7 +1023,7 @@ function pickItems(lv,n){
 function stumbleItems(n){return shuffle(Object.entries(S.stumble).filter(x=>x[1].good<2)).slice(0,n).map(x=>x[1].item)}
 function startToday(){const lv=curLevel();const rev=stumbleItems(4);const main=pickItems(lv,12-rev.length);
  let q=shuffle(main.concat(rev));sess={q,i:0,ok:0,bad:0,lv:lv.id,mode:"read",joined:false,t0:Date.now()};view="practice";render()}
-function startLevel(id){const lv=LEVELS.find(x=>x.id==id);sess={q:pickItems(lv,10),i:0,ok:0,bad:0,lv:id,mode:"read",joined:false,t0:Date.now()};view="practice";render()}
+function startLevel(id){const lv=ALL_LV.find(x=>x.id==id);sess={q:pickItems(lv,10),i:0,ok:0,bad:0,lv:id,mode:"read",joined:false,qs:lv.qs||null,t0:Date.now()};view="practice";render()}
 function startReview(){const q=stumbleItems(10);if(!q.length)return;sess={q,i:0,ok:0,bad:0,lv:0,mode:"read",joined:false,t0:Date.now()};view="practice";render()}
 function startQuiz(){const q=shuffle(BASE.concat(LET.slice(0,1))).slice(0,10);sess={q:q.map(l=>({quiz:l})),i:0,ok:0,bad:0,lv:0,mode:"quiz",t0:Date.now()};view="practice";render()}
 function vPractice(){
@@ -837,7 +1032,7 @@ function vPractice(){
  const head=`<div class="top"><button class="x" onclick="if(confirm('تخرج من التمرين؟'))go('home')">✕</button><div class="bar"><i style="width:${pc}%"></i></div><span>${sess.i+1}/${sess.q.length}</span></div>`;
  if(it.quiz)return quizView(head,it.quiz);
  const isW=!!it.p,letter=it.letter;
- let body=head+`<div class="card">`+bigHTML(it,isW&&!sess.joined&&!it.sent)+
+ let body=head+`<div class="card">`+bigHTML(it,isW&&!sess.joined&&!it.sent)+(it.m?`<p class="hint" style="font-size:18px;color:var(--g);font-weight:700">المعنى: ${esc(it.m)}</p>`:"")+
  (letter?`<div class="hint" style="font-size:20px">${letter[1]}</div><div class="forms" style="margin-bottom:10px">${forms(letter).map(f=>`<div>${f[1]?esc(f[1]):"–"}<small>${f[0]}</small></div>`).join("")}</div>`:"")+
  (isW&&!it.sent&&it.p.length>1?`<p class="hint">${sess.joined?"الكلمة كاملة":"اقرأ كل مقطع لوحده، وبعدين اضغط «اجمع»"}</p>`:`<p class="hint">${it.sent?"اقرأ الجملة كلمة كلمة، وبعدين كلها":"اقرأ بصوت عالي"}</p>`)+
  `<div class="row" style="margin-bottom:10px"><button class="btn sec" onclick="say(sess.q[sess.i].s)">🔊 اسمع</button><button class="btn sec" onclick="say(sess.q[sess.i].s,1)">🐢 بطيء</button>${isW&&!it.sent&&it.p.length>1&&!sess.joined?`<button class="btn sec" onclick="sess.joined=true;render()">🔗 اجمع</button>`:""}</div>
@@ -848,7 +1043,7 @@ function vPractice(){
 function grade(good){
  const it=sess.q[sess.i],x=st(it.k);
  if(good){x.ok++;x.last=1;sess.ok++;const sv=S.stumble[it.t];if(sv){sv.good++}}
- else{x.bad++;x.last=0;sess.bad++;const sv=S.stumble[it.t];if(sv){sv.count++;sv.good=0}else if(it.p||it.k[0]!="L"){S.stumble[it.t]={count:1,good:0,item:{t:it.t,s:it.s,p:it.p,k:it.k,sent:it.sent}}}else{S.stumble[it.t]={count:1,good:0,item:{t:it.t,s:it.s,k:it.k,letter:it.letter}}}
+ else{x.bad++;x.last=0;sess.bad++;const sv=S.stumble[it.t];if(sv){sv.count++;sv.good=0}else if(it.p||it.k[0]!="L"){S.stumble[it.t]={count:1,good:0,item:{t:it.t,s:it.s,p:it.p,k:it.k,sent:it.sent,m:it.m}}}else{S.stumble[it.t]={count:1,good:0,item:{t:it.t,s:it.s,k:it.k,letter:it.letter}}}
   if(sess.mode=="read"&&sess.q.length<18&&!it._r){const c=Object.assign({},it,{_r:1});sess.q.splice(Math.min(sess.i+3,sess.q.length),0,c)}}
  save();sess.i++;sess.joined=false;render()}
 function quizView(head,l){
@@ -864,6 +1059,7 @@ function quizView(head,l){
   setTimeout(()=>{sess.lock=0;sess.i++;render()},right?700:1400)})}
 function finish(){
  const d=S.days[today()]||(S.days[today()]={n:0,ok:0,min:0});d.n+=sess.ok+sess.bad;d.ok+=sess.ok;d.min+=Math.round((Date.now()-sess.t0)/60000);save();
+ if(sess.qs&&sess.qs.length){const qs=sess.qs,lv=ALL_LV.find(x=>x.id==sess.lv);sess=null;return startCQ(qs,lv?lvName(lv)+" "+lv.title:"فهم مقروء")}
  view="done";render()}
 function vDone(){
  const tot=sess.ok+sess.bad,pr=PRAISE[Math.random()*PRAISE.length|0];const s=sess;
@@ -1072,4 +1268,4 @@ render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
-</html>
+ </html>

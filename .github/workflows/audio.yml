@@ -2,8 +2,7 @@ name: build-subject-audio
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'v/texts.json'
+    branches: [ main ]
 permissions:
   contents: write
 jobs:
@@ -19,6 +18,6 @@ jobs:
       - run: |
           git config user.name "abram-audio-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add v/*.ogg v/clips.json
+          git add -A v
           git commit -m "توليد تسجيلات صوت دروس المواد" || echo "nothing to commit"
           git push

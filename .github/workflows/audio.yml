@@ -1,0 +1,24 @@
+name: build-subject-audio
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'v/texts.json'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install edge-tts
+      - run: python3 v/gen_audio.py
+      - run: |
+          git config user.name "abram-audio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add v/*.ogg v/clips.json
+          git commit -m "توليد تسجيلات صوت دروس المواد" || echo "nothing to commit"
+          git push

@@ -848,7 +848,7 @@ function vSubjUnits(){
  h+=`<div class="card"><h2>🎯 امتحان شامل</h2><p class="hint" style="text-align:right">أسئلة من كل دروس ${s.n} مخلوطة مع بعض.</p><button class="btn" onclick="startExam('${s.id}')">ابدأ الامتحان الشامل</button></div>`;
  $("#app").innerHTML=h}
 function sFindLes(id){for(const s of SUBJ){const l=sLessons(s).find(x=>x.id==id);if(l)return {s,l}}return null}
-function openLes(id){const f=sFindLes(id);if(!f)return;curSub=f.s;curLes=f.l;view="lesson";render()}
+function openLes(id){const f=sFindLes(id);if(!f)return;curSub=f.s;curLes=f.l;view="lesson";render();try{vLoad(id)}catch(e){}}
 function vLesson(){
  const l=curLes,r=SUBJ0()[l.id];
  $("#app").innerHTML=`<div class="top"><button class="x" onclick="view='units';render()">✕</button><b style="flex:1;font-size:18px">${l.t}</b></div>
@@ -865,7 +865,7 @@ function startExam(sid){const s=sGet(sid);const all=[];sLessons(s).forEach(l=>l.
 function vSubjQuiz(){
  if(!SQ){go("subj");return}
  if(SQ.i>=SQ.q.length){return sqEnd()}
- const q=SQ.q[SQ.i],pc=Math.round(100*SQ.i/SQ.q.length);
+ const q=SQ.q[SQ.i],pc=Math.round(100*SQ.i/SQ.q.length);if(q.li)try{vLoad(q.li)}catch(e){}
  const head=`<div class="top"><button class="x" onclick="if(confirm('تخرج من الأسئلة؟'))go('subj')">✕</button><div class="bar"><i style="width:${pc}%"></i></div><span>${SQ.i+1}/${SQ.q.length}</span></div>`;
  let body=`<div class="card"><p class="hint" style="text-align:right;font-size:14px">${esc(SQ.t)}</p>`;
  if(q.k=="tf"){
@@ -933,10 +933,34 @@ function ttsWarn(lang,r){const now=Date.now();if(window.__tw&&now-window.__tw<80
 function nativeSay(text,lang,rate,retry){try{const r=AbramTTS.speak(String(text),lang,rate);
  if(r=="init"&&!retry){setTimeout(()=>nativeSay(text,lang,rate,1),700);return true}
  if(r!="ok"){ttsWarn(lang,r);return false}return true}catch(e){return false}}
-function say(text,slow){if(window.AbramTTS)return nativeSay(text,"ar",slow?Math.max(.35,S.rate-.25):S.rate);if(!window.speechSynthesis)return false;
+
+/* ============ RECORDED VOICE CLIPS (دروس المواد) ============ */
+var VCL={},VCLRDY=false,VACX=null,VSRC=null,VLOAD={},VBUF={},VORD=[];
+fetch("v/clips.json").then(r=>r.ok?r.json():{}).then(o=>{VCL=o||{};VCLRDY=true}).catch(()=>{});
+function vStop(){try{if(VSRC){VSRC.onended=null;VSRC.stop();VSRC=null}}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function vCtx(){if(VACX)return VACX;
+ try{VACX=new(window.AudioContext||window.webkitAudioContext)({sampleRate:22050})}catch(e){try{VACX=new(window.AudioContext||window.webkitAudioContext)()}catch(e2){VACX=null}}
+ return VACX}
+function vLoad(les){if(VBUF[les])return Promise.resolve(VBUF[les]);if(VLOAD[les])return VLOAD[les];
+ const ac=vCtx();if(!ac)return Promise.reject(new Error("no audio ctx"));
+ VLOAD[les]=fetch("v/"+les+".ogg").then(r=>{if(!r.ok)throw new Error("clip "+r.status);return r.arrayBuffer()})
+  .then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej)))
+  .then(buf=>{VBUF[les]=buf;VORD.push(les);while(VORD.length>2){const k=VORD.shift();if(k!=les)delete VBUF[k]}return buf})
+  .catch(e=>{delete VLOAD[les];throw e});
+ return VLOAD[les]}
+function vPlay(text,slow){const c=VCL[text];if(!c)return false;
+ vLoad(c[0]).then(buf=>{vStop();
+  if(VACX.state=="suspended")VACX.resume();
+  const s=VACX.createBufferSource();s.buffer=buf;
+  s.playbackRate.value=Math.max(.55,Math.min(1.6,(slow?Math.max(.35,S.rate-.25):S.rate)/.7));
+  s.connect(VACX.destination);VSRC=s;s.start(0,c[1],c[2])}).catch(()=>{sayTTS(text,slow)});
+ return true}
+
+function sayTTS(text,slow){vStop();if(window.AbramTTS)return nativeSay(text,"ar",slow?Math.max(.35,S.rate-.25):S.rate);if(!window.speechSynthesis)return false;
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:"ar-SA";if(voice)u.voice=voice;
  u.rate=slow?Math.max(.35,S.rate-.25):S.rate;speechSynthesis.speak(u);return true}catch(e){return false}}
-const audioOK=()=>{if(window.AbramTTS){try{const r=AbramTTS.hasVoice("ar");return r!="missing"&&r!="noengine"}catch(e){return false}}return !!window.speechSynthesis&&!!voice};
+function say(text,slow){if(VCL[text])return vPlay(text,slow);return sayTTS(text,slow)}
+const audioOK=()=>{if(VCLRDY&&Object.keys(VCL).length)return true;if(window.AbramTTS){try{const r=AbramTTS.hasVoice("ar");return r!="missing"&&r!="noengine"}catch(e){return false}}return !!window.speechSynthesis&&!!voice};
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -1268,4 +1292,4 @@ render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
- </html>
+                     </html>

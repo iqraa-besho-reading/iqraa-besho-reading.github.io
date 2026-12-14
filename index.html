@@ -1138,7 +1138,7 @@ function vParent(){
  <a class="btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(report())}">إرسال على واتساب</a></div>
  <div class="card"><h2>إعدادات</h2><label>سرعة الصوت</label><input type="range" min="0.4" max="1" step="0.1" value="${S.rate}" onchange="S.rate=+this.value;save()">
  <button class="btn sec" style="margin-top:8px" onclick="say('كِتَاب')">🔊 جرّب الصوت</button>
- <p class="hint">${audioOK()?"الصوت العربي شغّال: "+esc(voice.name):"الصوت العربي مش متاح على الجهاز ده"}</p>
+ <p class="hint">${audioOK()?"الصوت شغّال"+(voice?" — "+esc(voice.name):""):"الصوت العربي مش متاح على الجهاز ده"}</p>
  <h3>نسخة احتياطية</h3><button class="btn sec" onclick="exp()">نسخ البيانات</button><textarea id="bk" placeholder="الصق نسخة هنا للاستعادة"></textarea><button class="btn sec" style="margin-top:6px" onclick="imp()">استعادة</button>
  <button class="btn bad" style="margin-top:14px" onclick="if(confirm('مسح كل التقدم؟')){localStorage.removeItem(KEY);load();render()}">مسح كل شيء</button></div>`}
 function exp(){const t=JSON.stringify(S);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t)}catch(e){}}
@@ -1397,4 +1397,4 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 </script>
 <script src="upd.js"></script>
 </body>
-                                                                         </html>
+                                                                                                            </html>

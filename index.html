@@ -849,7 +849,7 @@ function vSubjUnits(){
  h+=`<div class="card"><h2>🎯 امتحان شامل</h2><p class="hint" style="text-align:right">أسئلة من كل دروس ${s.n} مخلوطة مع بعض.</p><button class="btn" onclick="startExam('${s.id}')">ابدأ الامتحان الشامل</button></div>`;
  $("#app").innerHTML=h}
 function sFindLes(id){for(const s of SUBJ){const l=sLessons(s).find(x=>x.id==id);if(l)return {s,l}}return null}
-function openLes(id){const f=sFindLes(id);if(!f)return;curSub=f.s;curLes=f.l;view="lesson";render();try{vLoad(id)}catch(e){}}
+function openLes(id){const f=sFindLes(id);if(!f)return;curSub=f.s;curLes=f.l;view="lesson";render();}
 function vLesson(){
  const l=curLes,r=SUBJ0()[l.id];
  $("#app").innerHTML=`<div class="top"><button class="x" onclick="view='units';render()">✕</button><b style="flex:1;font-size:18px">${l.t}</b></div>
@@ -867,7 +867,7 @@ function startExam(sid){const s=sGet(sid);const all=[];sLessons(s).forEach(l=>l.
 function vSubjQuiz(){
  if(!SQ){go("subj");return}
  if(SQ.i>=SQ.q.length){return sqEnd()}
- const q=SQ.q[SQ.i],pc=Math.round(100*SQ.i/SQ.q.length);if(q.li)try{vLoad(q.li)}catch(e){}
+ const q=SQ.q[SQ.i],pc=Math.round(100*SQ.i/SQ.q.length);
  const head=`<div class="top"><button class="x" onclick="if(confirm('تخرج من الأسئلة؟'))go('subj')">✕</button><div class="bar"><i style="width:${pc}%"></i></div><span>${SQ.i+1}/${SQ.q.length}</span></div>`;
  let body=`<div class="card"><p class="hint" style="text-align:right;font-size:14px">${esc(SQ.t)}</p>`;
  if(q.k=="tf"){
@@ -1025,46 +1025,23 @@ function curLevel(){for(const lv of ALL_LV){if(lvPct(lv)<80)return lv}return ALL
 function streak(){let n=0;const d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);
  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
 /* ============ AUDIO ============ */
-let voice=null,voices=[];
-function pickVoice(){voices=(window.speechSynthesis?speechSynthesis.getVoices():[]);
- const ar=voices.filter(v=>/^ar/i.test(v.lang));
- voice=ar.find(v=>/ar[-_]EG/i.test(v.lang))||ar.find(v=>/ar[-_]SA/i.test(v.lang))||ar[0]||null}
-if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(typeof render=="function"&&view=="home")render()}}
-function ttsWarn(lang,r){const now=Date.now();if(window.__tw&&now-window.__tw<8000)return;window.__tw=now;
- const m=document.createElement("div");m.style.cssText="position:fixed;left:12px;right:12px;bottom:90px;background:#9a3412;color:#fff;padding:12px 14px;border-radius:14px;z-index:30;font-size:15px;text-align:right";
- m.textContent=r=="noengine"?"مفيش محرك صوت (Text-to-speech) شغال على التليفون. الإعدادات > الإدارة العامة > تحويل النص إلى كلام.":(lang=="ar"?"مفيش صوت عربي متثبت على التليفون. الإعدادات > الإدارة العامة > تحويل النص إلى كلام > ثبّت الصوت العربي.":"مفيش صوت إنجليزي متثبت على التليفون. الإعدادات > الإدارة العامة > تحويل النص إلى كلام > ثبّت الصوت الإنجليزي.");
- document.body.appendChild(m);setTimeout(()=>m.remove(),6000)}
-function nativeSay(text,lang,rate,retry){try{const r=AbramTTS.speak(String(text),lang,rate);
- if(r=="init"&&!retry){setTimeout(()=>nativeSay(text,lang,rate,1),700);return true}
- if(r!="ok"){ttsWarn(lang,r);return false}return true}catch(e){return false}}
+/* ============ AUDIO: recorded clips bundled with the app (no device text-to-speech) ============ */
+function cid(t,l){t=String(t).normalize("NFC").trim();let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0}return l+a.toString(16).padStart(8,"0")+b.toString(16).padStart(8,"0")}
+var AEL=null;
+function playClip(url,rate){
+ try{
+  const el=AEL||(AEL=new Audio());
+  el.onerror=function(){if(el.dataset.fb)return;el.dataset.fb=1;try{const x=new XMLHttpRequest();x.open("GET",url,true);x.responseType="blob";x.onload=function(){if((x.status===200||x.status===0)&&x.response){const u=URL.createObjectURL(x.response);el.src=u;el.playbackRate=rate||1;const p=el.play();if(p&&p.catch)p.catch(function(){})}};x.send()}catch(e){}};
+  el.pause();try{el.currentTime=0}catch(e){}
+  el.playbackRate=rate||1;el.src=url;
+  const p=el.play();if(p&&p.catch)p.catch(function(){});
+  return true;
+ }catch(e){return false}
+}
+function say(text,slow){const t=String(text==null?"":text).trim();if(!t)return false;return playClip("a/"+cid(t,"")+".ogg",slow?0.85:1)}
+function sayEn(text){const t=String(text==null?"":text).trim();if(!t)return false;return playClip("a/"+cid(t,"e")+".ogg",1)}
+const audioOK=()=>true;
 
-/* ============ RECORDED VOICE CLIPS (دروس المواد) ============ */
-var VCL={},VCLRDY=false,VACX=null,VSRC=null,VLOAD={},VBUF={},VORD=[];
-fetch("v/clips.json").then(r=>r.ok?r.json():{}).then(o=>{VCL=o||{};VCLRDY=true}).catch(()=>{});
-function vStop(){try{if(VSRC){VSRC.onended=null;VSRC.stop();VSRC=null}}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
-function vCtx(){if(VACX)return VACX;
- try{VACX=new(window.AudioContext||window.webkitAudioContext)({sampleRate:22050})}catch(e){try{VACX=new(window.AudioContext||window.webkitAudioContext)()}catch(e2){VACX=null}}
- return VACX}
-function vLoad(les){if(VBUF[les])return Promise.resolve(VBUF[les]);if(VLOAD[les])return VLOAD[les];
- const ac=vCtx();if(!ac)return Promise.reject(new Error("no audio ctx"));
- VLOAD[les]=fetch("v/"+les+".ogg").then(r=>{if(!r.ok)throw new Error("clip "+r.status);return r.arrayBuffer()})
-  .then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej)))
-  .then(buf=>{VBUF[les]=buf;VORD.push(les);while(VORD.length>2){const k=VORD.shift();if(k!=les)delete VBUF[k]}return buf})
-  .catch(e=>{delete VLOAD[les];throw e});
- return VLOAD[les]}
-function vPlay(text,slow){const c=VCL[text];if(!c)return false;
- vLoad(c[0]).then(buf=>{vStop();
-  if(VACX.state=="suspended")VACX.resume();
-  const s=VACX.createBufferSource();s.buffer=buf;
-  s.playbackRate.value=Math.max(.55,Math.min(1.6,(slow?Math.max(.35,S.rate-.25):S.rate)/.7));
-  s.connect(VACX.destination);VSRC=s;s.start(0,c[1],c[2])}).catch(()=>{sayTTS(text,slow)});
- return true}
-
-function sayTTS(text,slow){vStop();if(window.AbramTTS)return nativeSay(text,"ar",slow?Math.max(.35,S.rate-.25):S.rate);if(!window.speechSynthesis)return false;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:"ar-SA";if(voice)u.voice=voice;
- u.rate=slow?Math.max(.35,S.rate-.25):S.rate;speechSynthesis.speak(u);return true}catch(e){return false}}
-function say(text,slow){if(VCL[text])return vPlay(text,slow);return sayTTS(text,slow)}
-const audioOK=()=>{if(VCLRDY&&Object.keys(VCL).length)return true;if(window.AbramTTS){try{const r=AbramTTS.hasVoice("ar");return r!="missing"&&r!="noengine"}catch(e){return false}}return !!window.speechSynthesis&&!!voice};
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -1086,7 +1063,7 @@ function render(){
  ({home:vHome,levels:vLevels,letters:vLetters,words:vWords,games:vGames,parent:vParent,practice:vPractice,done:vDone,extra:vExtra,words:vWords,subj:vSubj,units:vSubjUnits,lesson:vLesson,squiz:vSubjQuiz,cquiz:vCQ})[view]();
  window.scrollTo(0,0)}
 function go(v){if(typeof G!="undefined"&&G){clearInterval(G.tm);clearInterval(G.sp);clearTimeout(G.to);G=null}view=v;sess=null;render()}
-function audioBanner(){return audioOK()?"":`<div class="banner">🔇 الصوت العربي مش متاح على الموبايل ده. التطبيق شغّال بدونه، لكن للسماع روح إعدادات الموبايل &gt; إمكانية الوصول &gt; تحويل النص إلى كلام، ونزّل صوت اللغة العربية. بعدها افتح التطبيق تاني.</div>`}
+function audioBanner(){return ""}
 function vHome(){
  const cl=curLevel(),td=S.days[today()],pend=Object.values(S.stumble).filter(w=>w.good<2).length;
  $("#app").innerHTML=`${audioBanner()}
@@ -1138,7 +1115,7 @@ function vParent(){
  <a class="btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(report())}">إرسال على واتساب</a></div>
  <div class="card"><h2>إعدادات</h2><label>سرعة الصوت</label><input type="range" min="0.4" max="1" step="0.1" value="${S.rate}" onchange="S.rate=+this.value;save()">
  <button class="btn sec" style="margin-top:8px" onclick="say('كِتَاب')">🔊 جرّب الصوت</button>
- <p class="hint">${audioOK()?"الصوت شغّال"+(voice?" — "+esc(voice.name):""):"الصوت العربي مش متاح على الجهاز ده"}</p>
+ <p class="hint">الصوت كله مسجّل جوه التطبيق ✅</p>
  <h3>نسخة احتياطية</h3><button class="btn sec" onclick="exp()">نسخ البيانات</button><textarea id="bk" placeholder="الصق نسخة هنا للاستعادة"></textarea><button class="btn sec" style="margin-top:6px" onclick="imp()">استعادة</button>
  <button class="btn bad" style="margin-top:14px" onclick="if(confirm('مسح كل التقدم؟')){localStorage.removeItem(KEY);load();render()}">مسح كل شيء</button></div>`}
 function exp(){const t=JSON.stringify(S);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t)}catch(e){}}
@@ -1262,10 +1239,7 @@ function flashRound(){
    say(w.s,1);G.to=setTimeout(()=>{G.lk=0;G.i++;flashRound()},ok?900:1700)})},1800)}
 
 /* ============ EXTRA: English + Mental math ============ */
-var X=null,enVoice=null,mSpeed=1500;
-function pickEn(){const v=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(x=>/^en/i.test(x.lang));enVoice=v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null}
-if(window.speechSynthesis){pickEn();const o0=speechSynthesis.onvoiceschanged;speechSynthesis.onvoiceschanged=()=>{try{o0&&o0()}catch(e){}pickEn()}}
-function sayEn(t){if(window.AbramTTS){nativeSay(t,"en",.8);return}if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=enVoice?enVoice.lang:"en-US";if(enVoice)u.voice=enVoice;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+var X=null,mSpeed=1500;
 function xStop(){if(X){clearTimeout(X.to);clearInterval(X.tm)}X=null}
 const _go=go;go=function(v){xStop();_go(v)};
 const pickN=(all,ans,n)=>shuffle(all.filter(x=>x!==ans)).slice(0,n-1).concat([ans]).sort(()=>Math.random()-.5);
@@ -1393,7 +1367,7 @@ function enGQ(g,kind){const G6=GR[g],its=G6[3].map(x=>x.split("|")),key="e_g"+g+
  X={qs,i:0,ok:0,key,again:`enGQ(${g},'${kind}')`};enQ()}
 
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
 </script>
 <script src="upd.js"></script>
 </body>
